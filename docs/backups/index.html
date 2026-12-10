@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Backups and data | Clovolio docs</title>
+  <meta name="description" content="Use Settings → Backup and restore. A backup is one JSON file with every table, encrypted by default with a passphrase (AES-256-GCM, with the key derived…" />
+  <meta name="theme-color" content="#14213d" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/site.css?v=5" />
+  <link rel="stylesheet" href="/assets/docs.css?v=3" />
+</head>
+<body class="docs">
+<a class="skip" href="#doc">Skip to content</a>
+<header class="top">
+  <nav class="nav docs-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="34" height="34" />Clovolio <span class="tag">Docs</span></a>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/docs/installation/">Install</a></li>
+      <li><a href="https://github.com/clovolio/clovolio/releases">Releases</a></li>
+    </ul>
+    <a class="btn btn-gold" href="https://github.com/clovolio/clovolio"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg> GitHub</a>
+  </nav>
+</header>
+<div class="docs-grid">
+  <nav class="side" aria-label="Docs">
+    <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-list">Self-hosting: Backups and data</button>
+    <div class="side-list" id="side-list"><p class="group">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation/">Installation</a></li><li><a href="/docs/first-steps/">First steps</a></li></ul><p class="group">Using Clovolio</p><ul><li><a href="/docs/goals-and-check-ins/">Goals and check-ins</a></li><li><a href="/docs/timeline/">Timeline and history</a></li><li><a href="/docs/illiquid-assets/">Illiquid assets</a></li><li><a href="/docs/import/">Spreadsheet import</a></li><li><a href="/docs/household/">Household and privacy</a></li></ul><p class="group">Self-hosting</p><ul><li><a href="/docs/https/">HTTPS and proxies</a></li><li><a href="/docs/email-prices-ai/">Email, prices and AI</a></li><li><a href="/docs/backups/" aria-current="page">Backups and data</a></li><li><a href="/docs/upgrades/">Upgrades and recovery</a></li><li><a href="/docs/settings/">Settings reference</a></li></ul><p class="group">Help</p><ul><li><a href="/docs/faq/">FAQ</a></li></ul></div>
+  </nav>
+  <main class="doc" id="doc">
+    <p class="crumb">Self-hosting</p>
+    <h1>Backups and data</h1>
+    <h2 id="backups"><a class="anchor" href="#backups" aria-hidden="true" tabindex="-1">#</a>Backups</h2>
+<p>Use <strong>Settings → Backup and restore</strong>. A backup is one JSON file with every table, encrypted by default with a passphrase (AES-256-GCM, with the key derived from the passphrase through Argon2id). It never contains password hashes, two-step secrets, sessions, invites or push subscriptions.</p>
+<p>Without the passphrase the file cannot be restored, so keep the passphrase in a password manager.</p>
+<p>From the command line, for a cron job:</p>
+<div class="code"><span class="lang">sh</span><pre><code>docker compose -f docker/docker-compose.yml exec -e CLOVOLIO_BACKUP_PASSPHRASE='...' clovolio \
+  clovolio backup --out /data/backup.json.enc
+docker compose -f docker/docker-compose.yml cp clovolio:/data/backup.json.enc ./</code></pre></div>
+<h2 id="restore"><a class="anchor" href="#restore" aria-hidden="true" tabindex="-1">#</a>Restore</h2>
+<div class="code"><span class="lang">sh</span><pre><code>docker compose -f docker/docker-compose.yml exec -e CLOVOLIO_BACKUP_PASSPHRASE='...' clovolio \
+  clovolio restore /data/backup.json.enc --mode merge</code></pre></div>
+<div class="table"><table><thead><tr><th scope="col">Mode</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>merge</td><td>Adds what is new; where a record exists on both sides, the newer one wins.</td></tr><tr><td>replace</td><td>Wipes this server's data first, then loads the file.</td></tr></tbody></table></div>
+<p>Keep backups off the server: another disk, or cloud storage (they are encrypted). With Postgres you can also use <code>pg_dump</code> for whole-database backups.</p>
+<h2 id="data-at-rest"><a class="anchor" href="#data-at-rest" aria-hidden="true" tabindex="-1">#</a>Data at rest</h2>
+<p>Clovolio does not encrypt the database file itself. Protect it at the host:</p>
+<ul><li>Put Docker volumes on an encrypted disk (LUKS on Linux, FileVault or BitLocker elsewhere).</li><li>The container runs as the non-root user <code>clovolio</code>, with the volume mounted at <code>/data</code>. If you bind-mount a host folder instead of a named volume, make it owned by that user and readable only by it (<code>chmod 700</code>).</li><li>Keep <code>.env</code> readable only by you (<code>chmod 600 .env</code>): it holds the session secret and API keys.</li></ul>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/email-prices-ai/"><span>Previous</span>Email, prices and AI</a><a class="next" href="/docs/upgrades/"><span>Next</span>Upgrades and recovery</a></nav>
+    <p class="edit"><a href="https://github.com/clovolio/clovolio.github.io/blob/main/docs-src/backups.md">Edit this page on GitHub</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="group">On this page</p><ul><li><a href="#backups">Backups</a></li><li><a href="#restore">Restore</a></li><li><a href="#data-at-rest">Data at rest</a></li></ul></aside>
+</div>
+<footer class="foot docs-foot">
+  <div class="legal"><span>Clovolio is free software under the GNU AGPL-3.0.</span><a href="https://github.com/clovolio/clovolio/issues">Questions and issues</a></div>
+</footer>
+<script src="/assets/site.js?v=2" defer></script>
+</body>
+</html>

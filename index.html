@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clovolio: goal-first net worth tracker</title>
+  <meta name="description" content="Clovolio is an open source net worth tracker built around goals. Set floors and targets, do a short monthly check-in, and see whether every goal is still safe. Self-hosted, AGPL-3.0." />
+  <meta name="theme-color" content="#14213d" />
+  <meta property="og:title" content="Clovolio: goal-first net worth tracker" />
+  <meta property="og:description" content="Set floors and targets, check in once a month, and see whether every goal is still safe. Open source and self-hosted." />
+  <meta property="og:image" content="https://clovolio.github.io/assets/goals.png" />
+  <meta property="og:url" content="https://clovolio.github.io/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/site.css?v=5" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="#"><img src="assets/icon.svg" alt="" width="34" height="34" />Clovolio</a>
+    <ul>
+      <li><a href="#goals">Goals</a></li>
+      <li><a href="#month">How it works</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#compare">Compare</a></li>
+      <li><a href="#self-host">Self-host</a></li>
+      <li><a href="/docs/">Docs</a></li>
+    </ul>
+    <a class="btn btn-gold" href="https://github.com/clovolio/clovolio">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+      GitHub
+    </a>
+  </nav>
+
+  <div class="wrap hero">
+    <div class="hero-head">
+      <div>
+        <h1>Know every money goal is still safe.</h1>
+      </div>
+      <div>
+        <p class="lede">Clovolio is a net worth tracker built around goals. Set floors your money must never go below and targets to reach, check in once a month, and it tells you which goals are safe.</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="#self-host">Host it yourself</a>
+          <a class="btn btn-line" href="https://github.com/clovolio/clovolio">View the code</a>
+        </div>
+        <p class="meta">Free and open source, AGPL-3.0. <a href="https://github.com/clovolio/clovolio/releases/latest">Version 1.0.0</a> is out.</p>
+      </div>
+    </div>
+
+    <figure class="chart" aria-label="Sample chart: liquid net worth for each month from January 2025 to December 2026, growing from Rp 52M to Rp 161M, always above an emergency floor of Rp 40M." style="margin-inline:0">
+      <div class="coach">
+        <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#5c4108" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <strong>All floors are safe this month</strong>
+        <p>Emergency cash is Rp 12M above its floor. Bitcoin needs about 0.0008 BTC a month to reach 0.05 BTC by 2028.</p>
+      </div>
+      <div class="plot" aria-hidden="true">
+        <div class="grid-y">
+          <div style="--v:0"><span>Rp 0</span></div>
+          <div style="--v:60"><span>Rp 60M</span></div>
+          <div style="--v:120"><span>Rp 120M</span></div>
+          <div style="--v:180"><span>Rp 180M</span></div>
+        </div>
+        <div class="bars">
+          <i style="--v:52;--i:0" title="Jan 2025: Rp 52M"></i>
+          <i style="--v:55;--i:1" title="Feb 2025: Rp 55M"></i>
+          <i style="--v:58;--i:2" title="Mar 2025: Rp 58M"></i>
+          <i style="--v:61;--i:3" title="Apr 2025: Rp 61M"></i>
+          <i style="--v:57;--i:4" title="May 2025: Rp 57M"></i>
+          <i style="--v:63;--i:5" title="Jun 2025: Rp 63M"></i>
+          <i style="--v:66;--i:6" title="Jul 2025: Rp 66M"></i>
+          <i style="--v:70;--i:7" title="Aug 2025: Rp 70M"></i>
+          <i style="--v:64;--i:8" title="Sep 2025: Rp 64M"></i>
+          <i style="--v:58;--i:9" title="Oct 2025: Rp 58M"></i>
+          <i style="--v:62;--i:10" title="Nov 2025: Rp 62M"></i>
+          <i style="--v:68;--i:11" title="Dec 2025: Rp 68M"></i>
+          <i style="--v:74;--i:12" title="Jan 2026: Rp 74M"></i>
+          <i style="--v:79;--i:13" title="Feb 2026: Rp 79M"></i>
+          <i style="--v:85;--i:14" title="Mar 2026: Rp 85M"></i>
+          <i style="--v:90;--i:15" title="Apr 2026: Rp 90M"></i>
+          <i style="--v:96;--i:16" title="May 2026: Rp 96M"></i>
+          <i style="--v:103;--i:17" title="Jun 2026: Rp 103M"></i>
+          <i style="--v:110;--i:18" title="Jul 2026: Rp 110M"></i>
+          <i style="--v:118;--i:19" title="Aug 2026: Rp 118M"></i>
+          <i style="--v:127;--i:20" title="Sep 2026: Rp 127M"></i>
+          <i style="--v:138;--i:21" title="Oct 2026: Rp 138M"></i>
+          <i style="--v:149;--i:22" title="Nov 2026: Rp 149M"></i>
+          <i class="now" style="--v:161;--i:23" title="Dec 2026: Rp 161M"></i>
+        </div>
+        <div class="floor"><span>Emergency floor Rp 40M</span></div>
+        <div class="peak"><strong>Rp 161M</strong><span>Liquid net worth, Dec 2026</span></div>
+        <div class="x"><span>Jan 2025</span><span class="mid">Jul 2025</span><span>Jan 2026</span><span class="mid">Jul 2026</span><span>Dec 2026</span></div>
+      </div>
+      <figcaption class="sample">Sample figures, for illustration.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="band" id="goals">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Goals come first</p>
+        <h2>Promises to yourself, not a dashboard of returns.</h2>
+        <p class="body">Most trackers start with charts of what went up. Clovolio starts with what you need to stay true: the emergency fund that must not shrink, the house fund, the bitcoin you mean to hold.</p>
+        <div class="pairs">
+          <div>
+            <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#14213d"/><path d="M10 26h20" stroke="#d4a64a" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/><path d="M13 21l5-5 4 3 6-7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Floors</h3>
+            <p>"Never below Rp 40M." Clovolio warns you the month a floor breaks, and before a buy would break it.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#d4a64a"/><path d="M15 29V11l12 5-12 5" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Targets</h3>
+            <p>"0.05 BTC by 2028." Dated targets show how much to add each month to get there on time.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards" aria-label="Sample goal cards">
+        <article class="card">
+          <div class="card-top"><h3>Emergency cash, floor Rp 40M</h3><span class="pill ok">Safe</span></div>
+          <div class="fig-row"><strong>Rp 52M</strong><span>Rp 12M above the floor</span></div>
+          <div class="meter" style="--w:65%;--f:50%"><i></i><u title="Floor"></u></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>Bitcoin, 0.05 BTC by Dec 2028</h3><span class="pill go">62%</span></div>
+          <div class="fig-row"><strong>0.031 BTC</strong><span>0.019 BTC to go</span></div>
+          <div class="meter gold" style="--w:62%"><i></i></div>
+          <p class="note">About 0.0008 BTC a month keeps it on time.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>Gold, 10 oz</h3><span class="pill go">42%</span></div>
+          <div class="fig-row"><strong>4.2 oz</strong><span>PAXG and XAUT count one ounce each</span></div>
+          <div class="meter gold" style="--w:42%"><i></i></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band month" id="month">
+    <div class="wrap">
+      <div class="month-head">
+        <div>
+          <p class="kicker">Once a month</p>
+          <h2>A short check-in, then you know.</h2>
+        </div>
+        <p class="body">No daily ledger of transactions. Record your balances at the start of the month, and Clovolio does the sums in every currency you hold.</p>
+      </div>
+      <ol class="route">
+        <li>
+          <span class="stop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></span>
+          <h3>1. Check in</h3>
+          <p>Balances come prefilled from last month. Type what changed; rupiah, dollars, gold and coins convert live.</p>
+        </li>
+        <li>
+          <span class="stop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span>
+          <h3>2. Review</h3>
+          <p>See the totals, each goal's state and where new money came from.</p>
+        </li>
+        <li>
+          <span class="stop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/></svg></span>
+          <h3>3. Realign</h3>
+          <p>A broken floor gets a plan: move money back, save over a few months, or lower it with a note you will see again.</p>
+        </li>
+        <li>
+          <span class="stop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></span>
+          <h3>4. Save</h3>
+          <p>The month is frozen with its rates, so later prices never rewrite your history.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band shot-band" aria-labelledby="shot-title">
+    <div class="wrap shot-grid">
+      <div>
+        <p class="kicker" style="color:var(--gold)">The Goals page</p>
+        <h2 id="shot-title">One page answers "am I okay?"</h2>
+        <p class="body">Liquid net worth, illiquid assets, and every floor and target with its state, on desktop or phone.</p>
+        <ul>
+          <li>Timeline with the all-time peak and your life events</li>
+          <li>A house or car whose value follows a yearly rate</li>
+          <li>Check before buying, with an optional 48-hour cooling-off</li>
+        </ul>
+      </div>
+      <figure class="frame">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="assets/goals.png" alt="The Clovolio Goals page: liquid net worth with illiquid assets, floor cards and target cards" width="1440" height="900" loading="lazy" />
+        <figcaption>Made-up demo data.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="features">
+    <div class="wrap">
+      <div class="feat-head">
+        <p class="kicker">Features</p>
+        <h2>Built for households that hold more than one kind of money.</h2>
+      </div>
+      <div class="feat">
+        <section>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg></span>
+          <h3>Goals</h3>
+          <ul>
+            <li>Floors and targets by asset class, in BTC, in USDT or in gold ounces</li>
+            <li>A coach line that says whether every floor is safe</li>
+            <li>Monthly amount needed for dated targets</li>
+            <li>Buy check against your floors</li>
+          </ul>
+        </section>
+        <section>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg></span>
+          <h3>Money</h3>
+          <ul>
+            <li>Rupiah, dollars, gold, stablecoins and coins side by side</li>
+            <li>Live prices, with manual overrides</li>
+            <li>Timeline, life events and illiquid assets</li>
+            <li>Import from a spreadsheet you already keep</li>
+          </ul>
+        </section>
+        <section>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span>
+          <h3>Household</h3>
+          <ul>
+            <li>Viewers see goals and totals; amounts and notes only if you allow</li>
+            <li>Reminders by email and web push</li>
+            <li>English and Bahasa Indonesia</li>
+            <li>Installs as an app on desktop and phone</li>
+          </ul>
+        </section>
+        <section>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5-7.5-9.5V6L12 3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3>Your data</h3>
+          <ul>
+            <li>SQLite or Postgres on your own server</li>
+            <li>Encrypted backups, restore with a preview, .xlsx export</li>
+            <li>Two-step login with recovery codes</li>
+            <li>Optional AI summary that shows exactly what is sent</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="band cmp" id="compare" aria-labelledby="cmp-title">
+    <div class="wrap">
+      <div class="month-head">
+        <div>
+          <p class="kicker">Compared</p>
+          <h2 id="cmp-title">Ghostfolio and Wealthfolio track your trades. Clovolio tracks your promises.</h2>
+        </div>
+        <p class="body">All three are open source and run on your own machine. Pick Ghostfolio or Wealthfolio to log every trade and measure returns. Pick Clovolio to keep a few balances safe without a ledger.</p>
+      </div>
+      <div class="cmp-wrap">
+        <table>
+          <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col" class="us">Clovolio</th><th scope="col">Ghostfolio</th><th scope="col">Wealthfolio</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Floors your money must never go below</th><td data-l="Clovolio"><svg class="yes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span class="sr">Yes</span></td><td data-l="Ghostfolio"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg><span class="sr">No</span></td><td data-l="Wealthfolio"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg><span class="sr">No</span></td></tr>
+            <tr><th scope="row">A plan when a floor breaks</th><td data-l="Clovolio"><svg class="yes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span class="sr">Yes</span></td><td data-l="Ghostfolio"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg><span class="sr">No</span></td><td data-l="Wealthfolio"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg><span class="sr">No</span></td></tr>
+            <tr><th scope="row">Check a buy against your floors</th><td data-l="Clovolio"><svg class="yes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span class="sr">Yes</span></td><td data-l="Ghostfolio"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg><span class="sr">No</span></td><td data-l="Wealthfolio"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg><span class="sr">No</span></td></tr>
+            <tr><th scope="row">Monthly check-in, no transaction log</th><td data-l="Clovolio"><svg class="yes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span class="sr">Yes</span></td><td data-l="Ghostfolio"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg><span class="sr">No</span></td><td data-l="Wealthfolio"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg><span class="sr">No</span></td></tr>
+            <tr><th scope="row">Targets and savings goals</th><td data-l="Clovolio"><svg class="yes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span class="sr">Yes</span></td><td data-l="Ghostfolio"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg><span class="sr">No</span></td><td data-l="Wealthfolio"><svg class="yes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">Trade-by-trade tracking</th><td data-l="Clovolio"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg><span class="sr">No</span></td><td data-l="Ghostfolio"><svg class="yes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span class="sr">Yes</span></td><td data-l="Wealthfolio"><svg class="yes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">Returns and benchmarks</th><td data-l="Clovolio"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg><span class="sr">No</span></td><td data-l="Ghostfolio"><svg class="yes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span class="sr">Yes</span></td><td data-l="Wealthfolio"><svg class="yes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">Host it yourself</th><td data-l="Clovolio"><svg class="yes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span class="sr">Yes</span></td><td data-l="Ghostfolio"><svg class="yes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span class="sr">Yes</span></td><td data-l="Wealthfolio"><svg class="yes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span class="sr">Yes</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band host" id="self-host">
+    <div class="wrap host-grid">
+      <div>
+        <p class="kicker">Self-host</p>
+        <h2>Running in a few minutes with Docker.</h2>
+        <p class="body">One container, one process. It needs Docker with Compose v2.24 or newer, then you open it in the browser and complete the setup.</p>
+        <dl class="facts">
+          <div><dt>Image</dt><dd>ghcr.io/clovolio/clovolio:1</dd></div>
+          <div><dt>Runs on</dt><dd>amd64 and arm64</dd></div>
+          <div><dt>Database</dt><dd>SQLite or Postgres 17</dd></div>
+          <div><dt>License</dt><dd>AGPL-3.0</dd></div>
+        </dl>
+        <div class="links">
+          <a href="/docs/installation/">Installation guide</a>
+          <a href="/docs/">Docs</a>
+          <a href="https://github.com/clovolio/clovolio/blob/main/CHANGELOG.md">Changelog</a>
+        </div>
+      </div>
+      <div>
+        <div class="term">
+          <div class="term-bar"><span>Terminal</span><button class="copy" type="button" data-copy="cmds">Copy</button></div>
+<pre id="cmds"><span class="k">git</span> clone https://github.com/clovolio/clovolio.git
+<span class="k">cd</span> clovolio
+<span class="k">cp</span> .env.example .env
+<span class="c"># set SESSION_SECRET in .env, e.g. openssl rand -hex 32</span>
+<span class="k">docker</span> compose -f docker/docker-compose.yml up -d
+<span class="c"># then open http://localhost:3000</span></pre>
+        </div>
+        <p class="privacy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5-7.5-9.5V6L12 3z"/></svg>
+          <span><strong>No telemetry.</strong> The only outbound calls are for prices and, if you turn it on, the AI summary. The image is signed with cosign.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band close">
+    <div class="wrap close-grid">
+      <div>
+        <h2>Your money, your goals, checked every month.</h2>
+        <p>Start with one floor. Add the rest at your first check-in.</p>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <a class="btn btn-gold" href="https://github.com/clovolio/clovolio">Get Clovolio on GitHub</a>
+        <a class="btn btn-line" href="/docs/">Read the docs</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#"><img src="assets/icon.svg" alt="" width="28" height="28" />Clovolio</a>
+        <p>A goal-first net worth tracker you host yourself. Open source under AGPL-3.0.</p>
+      </div>
+      <div>
+        <h3>Product</h3>
+        <ul>
+          <li><a href="https://github.com/clovolio/clovolio/releases">Releases</a></li>
+          <li><a href="https://github.com/clovolio/clovolio/blob/main/CHANGELOG.md">Changelog</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/docs/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Developers</h3>
+        <ul>
+          <li><a href="https://github.com/clovolio/clovolio">Source code</a></li>
+          <li><a href="https://github.com/clovolio/clovolio/blob/main/docs/architecture.md">Architecture</a></li>
+          <li><a href="https://github.com/clovolio/clovolio/blob/main/CONTRIBUTING.md">Contributing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="https://github.com/clovolio/clovolio/issues">Issues and questions</a></li>
+          <li><a href="https://github.com/clovolio/clovolio/blob/main/SECURITY.md">Report a vulnerability</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>Clovolio is free software under the GNU AGPL-3.0.</span>
+      <span>Plus Jakarta Sans under the SIL Open Font License.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=2" defer></script>
+</body>
+</html>

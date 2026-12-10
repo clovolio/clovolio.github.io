@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Email, prices and AI | Clovolio docs</title>
+  <meta name="description" content="Invites and reminders go out by email when SMTP_URL and SMTP_FROM are set:" />
+  <meta name="theme-color" content="#14213d" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/site.css?v=5" />
+  <link rel="stylesheet" href="/assets/docs.css?v=3" />
+</head>
+<body class="docs">
+<a class="skip" href="#doc">Skip to content</a>
+<header class="top">
+  <nav class="nav docs-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="34" height="34" />Clovolio <span class="tag">Docs</span></a>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/docs/installation/">Install</a></li>
+      <li><a href="https://github.com/clovolio/clovolio/releases">Releases</a></li>
+    </ul>
+    <a class="btn btn-gold" href="https://github.com/clovolio/clovolio"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg> GitHub</a>
+  </nav>
+</header>
+<div class="docs-grid">
+  <nav class="side" aria-label="Docs">
+    <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-list">Self-hosting: Email, prices and AI</button>
+    <div class="side-list" id="side-list"><p class="group">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation/">Installation</a></li><li><a href="/docs/first-steps/">First steps</a></li></ul><p class="group">Using Clovolio</p><ul><li><a href="/docs/goals-and-check-ins/">Goals and check-ins</a></li><li><a href="/docs/timeline/">Timeline and history</a></li><li><a href="/docs/illiquid-assets/">Illiquid assets</a></li><li><a href="/docs/import/">Spreadsheet import</a></li><li><a href="/docs/household/">Household and privacy</a></li></ul><p class="group">Self-hosting</p><ul><li><a href="/docs/https/">HTTPS and proxies</a></li><li><a href="/docs/email-prices-ai/" aria-current="page">Email, prices and AI</a></li><li><a href="/docs/backups/">Backups and data</a></li><li><a href="/docs/upgrades/">Upgrades and recovery</a></li><li><a href="/docs/settings/">Settings reference</a></li></ul><p class="group">Help</p><ul><li><a href="/docs/faq/">FAQ</a></li></ul></div>
+  </nav>
+  <main class="doc" id="doc">
+    <p class="crumb">Self-hosting</p>
+    <h1>Email, prices and AI</h1>
+    <h2 id="email-and-reminders"><a class="anchor" href="#email-and-reminders" aria-hidden="true" tabindex="-1">#</a>Email and reminders</h2>
+<p>Invites and reminders go out by email when <code>SMTP_URL</code> and <code>SMTP_FROM</code> are set:</p>
+<div class="code"><span class="lang">sh</span><pre><code>SMTP_URL=smtps://user:password@smtp.example.com:465
+SMTP_FROM=&quot;Clovolio &lt;clovolio@example.com&gt;&quot;</code></pre></div>
+<p>Without SMTP, invites give you a one-time link to share, and reminders use web push only. For push, install the app and turn on notifications in Settings; push needs HTTPS.</p>
+<p>Reminders follow <code>TZ</code> (default <code>Asia/Jakarta</code>): the monthly check-in on the 1st at 08:00 and the weekly goal reminder on Sunday at 19:00.</p>
+<h2 id="prices"><a class="anchor" href="#prices" aria-hidden="true" tabindex="-1">#</a>Prices</h2>
+<ul><li><strong>Coins</strong> need a free CoinGecko Demo key in <code>COINGECKO_API_KEY</code>. Without it, type rates by hand in the check-in. Prices refresh at most every 30 minutes, and only while the app is in use.</li><li><strong>Currencies</strong> come from ExchangeRate-API's open endpoint daily. Past months use ECB reference rates (Frankfurter).</li><li><strong>Gold</strong> per gram and per troy ounce follows PAXG.</li></ul>
+<p>Manual rates always override fetched ones.</p>
+<h2 id="ai-monthly-summary"><a class="anchor" href="#ai-monthly-summary" aria-hidden="true" tabindex="-1">#</a>AI monthly summary</h2>
+<p>The summary is off unless <code>AI_API_KEY</code> is set, and each owner turns it on in Settings, where the exact payload is shown first. <code>AI_PROVIDER</code> picks the API:</p>
+<ul><li><code>openai</code> (default): any OpenAI-compatible chat endpoint, such as OpenAI, Ollama or LM Studio, set with <code>AI_BASE_URL</code> and <code>AI_MODEL</code>.</li><li><code>anthropic</code>: the Anthropic Messages API. <code>AI_MODEL</code> defaults to <code>claude-sonnet-5-5</code>; <code>AI_BASE_URL</code> is only needed for a proxy.</li></ul>
+<h2 id="outbound-calls"><a class="anchor" href="#outbound-calls" aria-hidden="true" tabindex="-1">#</a>Outbound calls</h2>
+<p>Prices and the optional AI summary are the only outbound calls. There is no telemetry.</p>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/https/"><span>Previous</span>HTTPS and proxies</a><a class="next" href="/docs/backups/"><span>Next</span>Backups and data</a></nav>
+    <p class="edit"><a href="https://github.com/clovolio/clovolio.github.io/blob/main/docs-src/email-prices-ai.md">Edit this page on GitHub</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="group">On this page</p><ul><li><a href="#email-and-reminders">Email and reminders</a></li><li><a href="#prices">Prices</a></li><li><a href="#ai-monthly-summary">AI monthly summary</a></li><li><a href="#outbound-calls">Outbound calls</a></li></ul></aside>
+</div>
+<footer class="foot docs-foot">
+  <div class="legal"><span>Clovolio is free software under the GNU AGPL-3.0.</span><a href="https://github.com/clovolio/clovolio/issues">Questions and issues</a></div>
+</footer>
+<script src="/assets/site.js?v=2" defer></script>
+</body>
+</html>
