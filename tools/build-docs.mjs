@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SITE_CSS = '/assets/site.css?v=5';
+const SITE_CSS = '/assets/site.css?v=6';
 const DOCS_CSS = '/assets/docs.css?v=3';
 
 const NAV = [
